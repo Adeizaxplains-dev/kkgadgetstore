@@ -119,51 +119,82 @@ img {
   color: #fff;
 }
 
-/* Hero */
+/* =========================================================
+   HERO — full product image, no cropping
+   Desktop: copy left / complete phone right
+   Mobile: copy first / image in its own lower area
+   ========================================================= */
 .hero-background {
-  min-height: 490px;
-  width: 100%;
+  --hero-image: url('/hero-gadgets.jpg');
+  isolation: isolate;
   position: relative;
   display: flex;
   align-items: center;
-  padding: 64px max(28px, calc((100% - 1150px) / 2));
+  width: 100%;
+  min-height: clamp(500px, 43vw, 620px);
+  padding: 76px max(28px, calc((100% - 1180px) / 2));
   overflow: hidden;
   color: #fff;
-  background-color: #031331;
-  background-image:
-    linear-gradient(90deg,
-      rgba(3, 15, 38, .96) 0%,
-      rgba(3, 15, 38, .86) 42%,
-      rgba(3, 15, 38, .43) 74%,
-      rgba(3, 15, 38, .18) 100%),
-    url('/hero-gadgets.jpg');
-  background-size: cover;
-  background-position: center;
+  background:
+    radial-gradient(ellipse at 78% 48%, rgba(31, 91, 164, .22), transparent 38%),
+    linear-gradient(112deg, #04132f 0%, #071d43 54%, #0b2b5c 100%);
+}
+
+.hero-background::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: max(2%, calc((100% - 1320px) / 2));
+  bottom: 0;
+  width: min(58%, 760px);
+  background-image: var(--hero-image);
   background-repeat: no-repeat;
+  background-position: right center;
+  background-size: contain;
+  pointer-events: none;
+}
+
+.hero-background::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(90deg,
+      #04132f 0%,
+      rgba(4, 19, 47, .98) 34%,
+      rgba(4, 19, 47, .82) 48%,
+      rgba(4, 19, 47, .20) 72%,
+      rgba(4, 19, 47, .04) 100%),
+    linear-gradient(0deg, rgba(2, 12, 31, .22), transparent 38%);
+  pointer-events: none;
 }
 
 .hero-background .hero-overlay {
   position: absolute;
-  inset: 0;
   z-index: 1;
+  inset: 0;
   pointer-events: none;
-  background: linear-gradient(0deg, rgba(3, 15, 38, .22), transparent 55%);
 }
 
 .hero-background .hero-content {
   position: relative;
   z-index: 2;
-  width: 100%;
+  width: min(56%, 650px);
   max-width: 650px;
 }
 
 .kk-eyebrow {
-  display: inline-block;
-  color: #8fc1ff;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #9bc7ff;
   font-size: 10px;
   font-weight: 850;
   letter-spacing: .16em;
   line-height: 1.5;
+  text-transform: uppercase;
 }
 
 .kk-blue {
@@ -174,9 +205,9 @@ img {
   max-width: 700px;
   margin: 18px 0;
   color: #fff;
-  font-size: clamp(40px, 5.4vw, 66px);
+  font-size: clamp(40px, 5.2vw, 66px);
   font-weight: 800;
-  line-height: 1.06;
+  line-height: 1.04;
   letter-spacing: -.052em;
   overflow-wrap: break-word;
 }
@@ -187,9 +218,9 @@ img {
 }
 
 .hero-background .hero-description {
-  max-width: 540px;
+  max-width: 520px;
   margin: 0;
-  color: #edf3ff;
+  color: #e6efff;
   font-size: 15px;
   line-height: 1.8;
 }
@@ -199,7 +230,7 @@ img {
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 26px;
+  margin-top: 28px;
 }
 
 .kk-primary-btn {
@@ -228,14 +259,132 @@ img {
 }
 
 .hero-background .hero-contact {
-  border-color: rgba(255,255,255,.8);
-  background: transparent;
+  border-color: rgba(255,255,255,.75);
+  background: rgba(255,255,255,.04);
   color: #fff;
 }
 
 .hero-background .hero-contact:hover {
   background: #fff;
   color: var(--kk-blue);
+}
+
+/* Hero responsive layout */
+@media (max-width: 900px) {
+  .hero-background {
+    min-height: 470px;
+    padding: 58px 32px;
+  }
+
+  .hero-background::before {
+    right: 0;
+    width: 56%;
+    opacity: .98;
+  }
+
+  .hero-background::after {
+    background: linear-gradient(90deg,
+      #04132f 0%,
+      rgba(4,19,47,.97) 38%,
+      rgba(4,19,47,.78) 56%,
+      rgba(4,19,47,.16) 100%);
+  }
+
+  .hero-background .hero-content {
+    width: 58%;
+  }
+
+  .hero-background h1 {
+    font-size: clamp(38px, 5.8vw, 54px);
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-background {
+    display: flex;
+    align-items: flex-start;
+    min-height: 0;
+    padding: 42px 20px 0;
+    background:
+      radial-gradient(ellipse at 75% 75%, rgba(24, 91, 169, .26), transparent 48%),
+      linear-gradient(145deg, #04132f 0%, #082653 100%);
+  }
+
+  .hero-background::before {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: clamp(220px, 68vw, 310px);
+    background-position: center bottom;
+    background-size: contain;
+  }
+
+  .hero-background::after {
+    background: linear-gradient(180deg,
+      #04132f 0%,
+      rgba(4,19,47,.98) 38%,
+      rgba(4,19,47,.72) 56%,
+      rgba(4,19,47,.08) 78%,
+      rgba(4,19,47,0) 100%);
+  }
+
+  .hero-background .hero-content {
+    width: 100%;
+    max-width: 520px;
+    padding-bottom: clamp(235px, 70vw, 320px);
+  }
+
+  .hero-background h1 {
+    max-width: 500px;
+    margin: 14px 0;
+    font-size: clamp(35px, 9vw, 48px);
+    line-height: 1.06;
+    letter-spacing: -.047em;
+  }
+
+  .hero-background .hero-description {
+    max-width: 440px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .hero-background .hero-actions {
+    gap: 9px;
+    margin-top: 20px;
+  }
+
+  .kk-primary-btn {
+    min-height: 43px;
+    padding: 11px 15px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-background {
+    padding: 36px 16px 0;
+  }
+
+  .hero-background h1 {
+    font-size: 34px;
+  }
+
+  .hero-background .hero-content {
+    padding-bottom: 230px;
+  }
+
+  .hero-background::before {
+    height: 235px;
+  }
+
+  .hero-background .hero-actions {
+    align-items: stretch;
+  }
+
+  .hero-background .hero-actions a {
+    flex: 1 1 auto;
+  }
 }
 
 /* Trust strip */
@@ -1134,3 +1283,14 @@ img {
     animation-duration: .01ms !important;
   }
 }
+
+
+/* Hero image fallback: retain a polished surface if the image fails to load. */
+@supports not (background-size: contain) {
+  .hero-background::before {
+    background-size: 100% auto;
+  }
+}
+
+/* Hero image path must resolve from the frontend public directory:
+   frontend/public/hero-gadgets.jpg */
